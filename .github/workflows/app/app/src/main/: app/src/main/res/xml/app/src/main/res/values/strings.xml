@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Атлас</string>
+    <string name="accessibility_description">Позволяет голосовому ассистенту Атлас нажимать и листать в приложениях по твоей команде</string>
+</resources>
