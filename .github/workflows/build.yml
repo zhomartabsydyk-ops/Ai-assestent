@@ -8,6 +8,9 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: .github/workflows
     steps:
       - uses: actions/checkout@v4
 
@@ -21,6 +24,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.13'
+          build-root-directory: .github/workflows
 
       - name: Build debug APK
         run: gradle assembleDebug --stacktrace
@@ -28,4 +32,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: Atlas-debug-apk
-          path: app/build/outputs/apk/debug/*.apk
+          path: .github/workflows/app/build/outputs/apk/debug/*.apk
+          include-hidden-files: true
